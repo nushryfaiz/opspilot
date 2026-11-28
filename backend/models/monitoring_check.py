@@ -1,4 +1,6 @@
+
 from datetime import datetime
+from typing import TYPE_CHECKING
 
 from sqlalchemy import (
     Boolean,
@@ -12,6 +14,10 @@ from sqlalchemy import (
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database import Base
+
+
+if TYPE_CHECKING:
+    from models.service import Service
 
 
 class MonitoringCheck(Base):
@@ -33,9 +39,13 @@ class MonitoringCheck(Base):
         index=True,
     )
 
-    status: Mapped[str] = mapped_column(String(30))
+    status: Mapped[str] = mapped_column(
+        String(30),
+    )
 
-    is_success: Mapped[bool] = mapped_column(Boolean)
+    is_success: Mapped[bool] = mapped_column(
+        Boolean,
+    )
 
     response_time_ms: Mapped[int | None] = mapped_column(
         Integer,
@@ -53,5 +63,5 @@ class MonitoringCheck(Base):
     )
 
     service: Mapped["Service"] = relationship(
-        back_populates="checks"
+        back_populates="checks",
     )
